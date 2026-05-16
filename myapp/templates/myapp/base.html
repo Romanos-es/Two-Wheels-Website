@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TwoWheels{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'myapp/css/styles.css' %}">
+</head>
+<body>
+    <div class="topbar">
+        <a href="{% url 'myapp:home' %}" class="logo logo--top">Two Wheels</a>
+    </div>
+
+    <header class="site-header page-shell">
+        <div class="brand">
+            <a href="{% url 'myapp:home' %}" class="logo">TwoWheels</a>
+            <span class="tagline">Scooters &amp; eBikes</span>
+        </div>
+
+        <form class="search-bar" action="{% url 'myapp:products' %}" method="get">
+            <input type="text" name="q" placeholder="Search scooters, e-bikes, accessories...">
+            <button type="submit">Search</button>
+        </form>
+
+        <div class="header-actions">
+            {% if request.user.is_authenticated %}
+                <span class="nav-link">Hi, {{ request.user.first_name|default:request.user.username }}</span>
+                <a href="{% url 'myapp:logout' %}" class="nav-link">Logout</a>
+            {% else %}
+                <a href="{% url 'myapp:login' %}" class="nav-link">Login</a>
+                <a href="{% url 'myapp:register' %}" class="nav-link">Sign up</a>
+            {% endif %}
+            <a href="{% url 'myapp:cart' %}" class="nav-link">Cart ({{ cart_count }})</a>
+            <button type="button" class="mobile-menu-toggle" aria-expanded="false">☰</button>
+        </div>
+    </header>
+
+    <div class="mobile-nav" aria-label="Mobile navigation">
+        <a href="{% url 'myapp:home' %}">Home</a>
+        <a href="{% url 'myapp:products' %}">Products</a>
+        <a href="{% url 'myapp:deals' %}">Deals</a>
+        <a href="{% url 'myapp:about' %}">About</a>
+        <a href="{% url 'myapp:contact' %}">Contact</a>
+    </div>
+
+    <main class="page-shell">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>TwoWheels © 2026 — Electrify every journey.</p>
+    </footer>
+
+    <script src="{% static 'myapp/js/site.js' %}"></script>
+</body>
+</html>

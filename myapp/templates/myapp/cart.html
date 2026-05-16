@@ -1,0 +1,56 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}Your Cart — TwoWheels{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <h1>Your Cart</h1>
+        <p>Items you've added to your session cart.</p>
+    </div>
+</section>
+
+<section class="section">
+    {% if items %}
+    <div class="cart-summary">
+        <div>
+            <span class="eyebrow">Cart overview</span>
+            <p>{{ total_qty }} item{% if total_qty != 1 %}s{% endif %} in your cart</p>
+        </div>
+        <div>
+            <span class="eyebrow">Estimated total</span>
+            <p class="price">{{ total_price }}</p>
+        </div>
+    </div>
+
+    <ul class="cart-list">
+        {% for it in items %}
+        <li class="cart-item">
+            <img src="{{ it.product.image_url }}" alt="{{ it.product.name }}" class="cart-item__image">
+            <div class="cart-item__meta">
+                <h3>{{ it.product.name }}</h3>
+                <p>{{ it.product.price }}</p>
+                <div class="cart-actions">
+                    <div class="cart-qty">
+                        <a href="{% url 'myapp:cart_decrease' it.product.slug %}" class="btn btn--ghost btn--small">−</a>
+                        <span>{{ it.qty }}</span>
+                        <a href="{% url 'myapp:cart_add' it.product.slug %}" class="btn btn--ghost btn--small">+</a>
+                    </div>
+                    <a href="{% url 'myapp:cart_remove' it.product.slug %}" class="cart-remove">Remove</a>
+                </div>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <div class="checkout-actions">
+        <a href="{% url 'myapp:checkout' %}" class="btn btn--primary btn--wide">Continue to checkout</a>
+    </div>
+    {% else %}
+    <div class="feature-card">
+        <h2>Your cart is empty</h2>
+        <p>Browse products and add items to your cart.</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

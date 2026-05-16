@@ -1,0 +1,53 @@
+{% extends 'myapp/base.html' %}
+{% block title %}{{ product.name }} — TwoWheels{% endblock %}
+{% block content %}
+    <section class="page-heading reveal">
+        <div>
+            <span class="eyebrow">Product info</span>
+            <h1>{{ product.name }}</h1>
+            <p>{{ product.category }} with premium styling and powerful electric performance for modern commuting.</p>
+        </div>
+        <div>
+            <span class="price">{{ product.price }}</span>
+            <a href="{% url 'myapp:contact' %}" class="btn btn--primary">Ask about this model</a>
+        </div>
+    </section>
+
+    <section class="product-detail reveal">
+        <div class="product-panel">
+            <div class="product-card__badge">{{ product.badge }}</div>
+            <img class="product-panel__image" src="{{ product.image_url }}" alt="{{ product.name }}">
+            <div class="product-card__icon {{ product.icon }}"></div>
+            <h2>{{ product.name }}</h2>
+            <p class="product-card__category">{{ product.category }}</p>
+            <p class="product-card__desc">{{ product.details }}</p>
+            <ul class="product-card__specs">
+                {% for spec in product.specs %}
+                <li>{{ spec }}</li>
+                {% endfor %}
+            </ul>
+            <div class="btn-group">
+                <a href="{% url 'myapp:cart_add' product.slug %}" class="btn btn--primary">Add to cart</a>
+                <a href="{% url 'myapp:contact' %}" class="btn btn--ghost">Contact sales</a>
+                <a href="{% url 'myapp:products' %}" class="btn btn--ghost">Browse more</a>
+            </div>
+        </div>
+        <aside class="product-detail__aside">
+            <div class="card-cta">
+                <strong>Need tailored advice?</strong>
+                <p>Our specialists can recommend the best scooter or e-bike based on range, speed, and comfort.</p>
+            </div>
+            <div class="card-cta">
+                <strong>Shipping &amp; support</strong>
+                <p>Fast delivery, local service centers, and a one-year warranty on all purchases.</p>
+            </div>
+            {% if product.gallery_urls %}
+            <div class="product-gallery">
+                {% for image in product.gallery_urls %}
+                <img src="{{ image }}" alt="{{ product.name }} gallery {{ forloop.counter }}">
+                {% endfor %}
+            </div>
+            {% endif %}
+        </aside>
+    </section>
+{% endblock %}

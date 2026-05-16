@@ -1,0 +1,82 @@
+{% extends 'myapp/base.html' %}
+{% load humanize %}
+
+{% block title %}Checkout — TwoWheels{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <h1>Checkout</h1>
+        <p>Complete your order with the payment method you prefer.</p>
+    </div>
+</section>
+
+<section class="section section--dark">
+    <form method="post" class="checkout-grid">
+        {% csrf_token %}
+        <div class="checkout-pane">
+            <div class="shadow-card">
+                <h2>Payment details</h2>
+                {% if form.non_field_errors %}
+                <div class="form-errors">
+                    {{ form.non_field_errors }}
+                </div>
+                {% endif %}
+                <label>
+                    <span>Full name</span>
+                    {{ form.full_name }}
+                    {% if form.full_name.errors %}
+                    <p class="form-field-error">{{ form.full_name.errors.0 }}</p>
+                    {% endif %}
+                </label>
+                <label>
+                    <span>Email</span>
+                    {{ form.email }}
+                    {% if form.email.errors %}
+                    <p class="form-field-error">{{ form.email.errors.0 }}</p>
+                    {% endif %}
+                </label>
+                <div class="form-label">Payment method</div>
+                <div class="payment-grid">
+                    {% for value, label in form.fields.payment_method.choices %}
+                    <label class="payment-option{% if form.payment_method.value == value %} payment-option--active{% endif %}">
+                        <input type="radio" name="payment_method" value="{{ value }}" {% if form.payment_method.value == value %}checked{% endif %}>
+                        <span>{{ label }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+                {% if form.payment_method.errors %}
+                <p class="form-field-error">{{ form.payment_method.errors.0 }}</p>
+                {% endif %}
+                <label>
+                    <span>Order notes</span>
+                    {{ form.notes }}
+                    {% if form.notes.errors %}
+                    <p class="form-field-error">{{ form.notes.errors.0 }}</p>
+                    {% endif %}
+                </label>
+            </div>
+        </div>
+
+        <aside class="checkout-summary-card">
+            <div class="shadow-card">
+                <h2>Order summary</h2>
+                <p class="eyebrow">Items in cart</p>
+                <ul class="checkout-item-list">
+                    {% for it in items %}
+                    <li>
+                        <span>{{ it.qty }}× {{ it.product.name }}</span>
+                        <strong>{{ it.product.price }}</strong>
+                    </li>
+                    {% endfor %}
+                </ul>
+                <div class="checkout-total">
+                    <span>Total</span>
+                    <strong>{{ total_price }}</strong>
+                </div>
+                <button type="submit" class="btn btn--primary btn--wide">Place order</button>
+            </div>
+        </aside>
+    </form>
+</section>
+{% endblock %}

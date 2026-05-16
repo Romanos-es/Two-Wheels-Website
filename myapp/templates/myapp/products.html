@@ -1,0 +1,75 @@
+{% extends 'myapp/base.html' %}
+{% block title %}Products — TwoWheels{% endblock %}
+{% block content %}
+    <section class="page-heading reveal">
+        <div>
+            <span class="eyebrow">Products</span>
+            <h1>Explore our electric scooters and e-bikes</h1>
+            <p>Find the perfect ride by category, price range, or feature set. Filter using the search bar above for a fast shopping experience.</p>
+        </div>
+        <div>
+            <p class="eyebrow">Showing {{ products|length }} results</p>
+            {% if query %}
+                <p>Search results for <strong>{{ query }}</strong></p>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="section section--products reveal">
+        <div class="product-grid">
+            {% for product in products %}
+            <article class="product-card">
+                <div class="product-card__badge">{{ product.badge }}</div>
+                <img class="product-card__image" src="{{ product.image_url }}" alt="{{ product.name }}">
+                <div class="product-card__icon {{ product.icon }}"></div>
+                <h3>{{ product.name }}</h3>
+                <p class="product-card__category">{{ product.category }}</p>
+                <p class="product-card__desc">{{ product.description }}</p>
+                <ul class="product-card__specs">
+                    {% for spec in product.specs %}
+                    <li>{{ spec }}</li>
+                    {% endfor %}
+                </ul>
+                <div class="product-card__footer">
+                    <span class="price">{{ product.price }}</span>
+                    <div class="product-card__actions">
+                        <a href="{% url 'myapp:cart_add' product.slug %}" class="btn btn--primary">Add to cart</a>
+                        <a href="{% url 'myapp:product_detail' product.slug %}" class="btn btn--ghost">View details</a>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+            {% if products|length == 0 %}
+            <div class="feature-card">
+                <h2>No results found</h2>
+                <p>Try another search term or browse other categories from the navigation above.</p>
+            </div>
+            {% endif %}
+        </div>
+        {% if page_obj and page_obj.paginator.num_pages > 1 %}
+        <nav class="pagination" aria-label="Products pagination">
+            {% if page_obj.has_previous %}
+                <a class="pagination__prev" href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query }}{% endif %}{% if category %}&category={{ category }}{% endif %}">Previous</a>
+            {% else %}
+                <span class="pagination__prev disabled">Previous</span>
+            {% endif %}
+
+            <ul class="pagination__pages">
+                {% for num in page_obj.paginator.page_range %}
+                    {% if num == page_obj.number %}
+                        <li class="active">{{ num }}</li>
+                    {% else %}
+                        <li><a href="?page={{ num }}{% if query %}&q={{ query }}{% endif %}{% if category %}&category={{ category }}{% endif %}">{{ num }}</a></li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+
+            {% if page_obj.has_next %}
+                <a class="pagination__next" href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query }}{% endif %}{% if category %}&category={{ category }}{% endif %}">Next</a>
+            {% else %}
+                <span class="pagination__next disabled">Next</span>
+            {% endif %}
+        </nav>
+        {% endif %}
+    </section>
+{% endblock %}

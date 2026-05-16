@@ -1,0 +1,40 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}Deals — TwoWheels{% endblock %}
+
+{% block content %}
+<section class="page-heading reveal">
+    <div>
+        <span class="eyebrow">Deals</span>
+        <h1>Exclusive savings on scooters and e-bikes</h1>
+        <p>Shop limited-time offers, bundles, and launch discounts on our most popular rides.</p>
+    </div>
+    <div>
+        <p class="eyebrow">Save on premium electric mobility</p>
+    </div>
+</section>
+
+<section class="section section--products reveal">
+    <div class="section__header">
+        <span class="eyebrow">Current offers</span>
+        <h2>Selected deals crafted for city riders</h2>
+    </div>
+
+    <div class="deal-grid">
+        {% for offer in offers %}
+        <article class="deal-card">
+            <img src="{{ offer.image_url }}" alt="{{ offer.headline }}">
+            <div class="deal-card__body">
+                <h3>{{ offer.headline }}</h3>
+                <p>{{ offer.description }}</p>
+                <p class="deal-card__price">{{ offer.price }}</p>
+                <p class="deal-card__savings">{{ offer.savings }}</p>
+                {% if offer.product %}
+                <a href="{% url 'myapp:cart_add' offer.product.slug %}" class="btn btn--primary">Add to cart</a>
+                {% endif %}
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

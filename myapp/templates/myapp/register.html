@@ -1,0 +1,50 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}Register — TwoWheels{% endblock %}
+
+{% block content %}
+<section class="page-heading reveal">
+    <div>
+        <span class="eyebrow">Create account</span>
+        <h1>Join TwoWheels</h1>
+        <p>Sign up to save favorites, checkout faster, and access order tracking.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="auth-shell reveal">
+        <div class="shadow-card auth-card">
+            <h2>Create your account</h2>
+            <p>Enter a username and password to get started.</p>
+            <form method="post" class="auth-form">
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                <div class="form-errors">
+                    {{ form.non_field_errors }}
+                </div>
+                {% endif %}
+
+                    <label>
+                    Full name
+                    {{ form.full_name }}
+                </label>
+                <label>
+                    Email
+                    {{ form.email }}
+                </label>
+                <label>
+                    Password
+                    {{ form.password1 }}
+                </label>
+                <label>
+                    Confirm password
+                    {{ form.password2 }}
+                </label>
+
+                <button type="submit" class="btn btn--primary btn--wide">Create account</button>
+                <p class="auth-note">Already have an account? <a href="{% url 'myapp:login' %}">Sign in</a></p>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

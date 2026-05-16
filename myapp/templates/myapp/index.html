@@ -1,0 +1,331 @@
+{% extends 'myapp/base.html' %}
+{% load humanize %}
+
+{% block title %}TwoWheels — Scooters & eBikes{% endblock %}
+
+{% block content %}
+<section class="hero reveal">
+    <div class="hero__content">
+        <p class="eyebrow">Electric mobility made bold</p>
+
+        <h1>Ride faster, ride smarter, ride yellow.</h1>
+
+        <p class="hero__text">
+            Premium electric scooters and e-bikes designed for city life,
+            urban explorers, and weekend freedom seekers.
+        </p>
+
+        <div class="hero__actions">
+            <a href="{% url 'myapp:products' %}" class="btn btn--primary">
+                Shop all models
+            </a>
+
+            <a href="{% url 'myapp:contact' %}" class="btn btn--secondary">
+                Request a quote
+            </a>
+        </div>
+    </div>
+
+    <div class="hero__visual">
+        <figure class="hero__media">
+                <img src="{{ products.0.image }}" alt="VoltRide S1">
+        </figure>
+
+        <div class="badge">24/7 support</div>
+
+        <div class="shadow-card card--hero">
+            <div class="card__header">VoltRide S1</div>
+
+            <div class="card__body">
+                <p>
+                    Fast, compact electric scooter with 28-mile range
+                    and bold city styling.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if carousel_images %}
+<section class="home-carousel reveal">
+    <div class="home-carousel__overlay page-shell">
+        <nav class="category-row page-shell">
+            {% for category in categories %}
+                {% if category == 'Deals' %}
+                    <a href="{% url 'myapp:deals' %}">{{ category }}</a>
+                {% else %}
+                    <a href="{% url 'myapp:products' %}?q={{ category|urlencode }}">{{ category }}</a>
+                {% endif %}
+            {% endfor %}
+        </nav>
+
+        <div class="page-banner page-shell">
+            <p><strong>Now live:</strong> Exclusive launch deals on scooters and e-bikes — shop before they sell out.</p>
+        </div>
+
+        <div class="deals-info page-shell">
+            <p>✓ Free delivery on orders over KSH 9,900 • ✓ Easy returns • ✓ 1-year warranty • <a href="{% url 'myapp:contact' %}">Need help?</a></p>
+        </div>
+    </div>
+
+    <div class="home-carousel__track">
+        {% for image in carousel_images %}
+        <div class="home-carousel__slide{% if forloop.first %} active{% endif %}">
+            <img src="{{ image }}" alt="Featured ride {{ forloop.counter }}">
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="home-carousel__controls">
+        <button type="button" class="carousel-btn carousel-btn--prev" aria-label="Previous slide">‹</button>
+        <div class="carousel-indicators">
+            {% for image in carousel_images %}
+            <button type="button" class="carousel-indicator{% if forloop.first %} active{% endif %}" data-slide="{{ forloop.counter0 }}"></button>
+            {% endfor %}
+        </div>
+        <button type="button" class="carousel-btn carousel-btn--next" aria-label="Next slide">›</button>
+    </div>
+</section>
+{% endif %}
+
+<section class="section section--promo reveal">
+    <div class="section__grid">
+
+        <article class="feature-card">
+            <h2>Yellow + Black</h2>
+
+            <p>
+                High-impact branding with premium finish and intuitive
+                user experience.
+            </p>
+        </article>
+
+        <article class="feature-card">
+            <h2>Smart performance</h2>
+
+            <p>
+                Real-time speed tracking, long-range batteries,
+                and agile handling for urban roads.
+            </p>
+        </article>
+
+        <article class="feature-card">
+            <h2>Modern design</h2>
+
+            <p>
+                Minimalist layouts, motion-driven interactions,
+                and responsive sections for every device.
+            </p>
+        </article>
+
+    </div>
+</section>
+
+<section class="section section--products reveal">
+
+    <div class="section__header">
+        <span class="eyebrow">Featured collection</span>
+
+        <h2>Premium scooters & e-bikes</h2>
+
+        <p>
+            Browse our top-rated urban mobility products,
+            tailored for commuters and adventurers alike.
+        </p>
+    </div>
+
+    <div class="product-grid">
+
+        {% for product in products %}
+        <article class="product-card">
+
+            <div class="product-card__badge">
+                {{ product.badge }}
+            </div>
+
+            <!-- If using ImageField use product.image.url -->
+                <img class="product-card__image" src="{{ product.image_url }}" alt="{{ product.name }}">
+
+            <div class="product-card__icon {{ product.icon }}"></div>
+
+            <h3>{{ product.name }}</h3>
+
+            <p class="product-card__category">
+                {{ product.category }}
+            </p>
+
+            <p class="product-card__desc">
+                {{ product.description }}
+            </p>
+
+            <ul class="product-card__specs">
+                {% for spec in product.specs %}
+                    <li>{{ spec }}</li>
+                {% endfor %}
+            </ul>
+
+            <div class="product-card__footer">
+
+                <span class="price">
+                    {{ product.price }}
+                </span>
+
+                <div class="product-card__actions">
+                    <a href="{% url 'myapp:cart_add' product.slug %}" class="btn btn--primary">Add to cart</a>
+                    <a href="{% url 'myapp:product_detail' product.slug %}" class="btn btn--ghost">View details</a>
+                </div>
+
+            </div>
+
+        </article>
+        {% empty %}
+            <p>No products available.</p>
+        {% endfor %}
+
+    </div>
+
+    {% if page_obj and page_obj.paginator.num_pages > 1 %}
+    <nav class="pagination" aria-label="Featured products pagination">
+        {% if page_obj.has_previous %}
+            <a class="pagination__prev" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+        {% else %}
+            <span class="pagination__prev disabled">Previous</span>
+        {% endif %}
+
+        <ul class="pagination__pages">
+            {% for num in page_obj.paginator.page_range %}
+                {% if num == page_obj.number %}
+                    <li class="active">{{ num }}</li>
+                {% else %}
+                    <li><a href="?page={{ num }}">{{ num }}</a></li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+
+        {% if page_obj.has_next %}
+            <a class="pagination__next" href="?page={{ page_obj.next_page_number }}">Next</a>
+        {% else %}
+            <span class="pagination__next disabled">Next</span>
+        {% endif %}
+    </nav>
+    {% endif %}
+</section>
+
+<section class="section section--dark reveal">
+
+    <div class="section__split">
+
+        <div>
+            <span class="eyebrow">Why choose TwoWheels</span>
+
+            <h2>
+                Performance, comfort, and a premium ride every time.
+            </h2>
+
+            <p class="section__text">
+                We deliver expertly engineered mobility solutions
+                with a clear visual identity and a seamless online experience.
+            </p>
+        </div>
+
+        <ul class="bullet-list">
+            <li>Rapid delivery on selected models</li>
+            <li>One-year service warranty</li>
+            <li>Flexible financing and leasing options</li>
+        </ul>
+
+    </div>
+
+    {% if gallery_images %}
+    <section class="section section--gallery reveal">
+        <div class="section__header">
+            <span class="eyebrow">Complete gallery</span>
+            <h2>All product photos</h2>
+            <p>Browse every image in our collection, with suggested pricing for scooters and e-bikes.</p>
+        </div>
+
+        <div class="gallery-grid">
+            {% for image in gallery_images %}
+                <article class="gallery-card">
+                    <img src="{{ image.url }}" alt="{{ image.name }}">
+                    <div class="gallery-card__content">
+                        <h3>{{ image.name }}</h3>
+                        <p class="gallery-card__meta">{{ image.category }}</p>
+                        <p class="gallery-card__price">{{ image.price }}</p>
+                        {% if image.product %}
+                        <a href="{% url 'myapp:cart_add' image.product.slug %}" class="btn btn--primary">Add to cart</a>
+                        {% endif %}
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+<section class="section section--contact reveal">
+
+    <div class="section__header">
+        <span class="eyebrow">Get started</span>
+
+        <h2>Ready to upgrade your ride?</h2>
+
+        <p>
+            Share your requirements and we’ll help you choose
+            the right scooter or e-bike.
+        </p>
+    </div>
+
+    <div class="contact-card">
+
+        <div class="contact-card__info">
+
+            <h3>Talk to a mobility expert</h3>
+
+            <p>
+                Our team is available for product guidance,
+                financing questions, and fleet orders.
+            </p>
+
+            <div class="contact-meta">
+                <div>
+                    <strong>Email</strong>
+                    <span>sales@twowheels.com</span>
+                </div>
+
+                <div>
+                    <strong>Phone</strong>
+                    <span>+1 (555) 123-4567</span>
+                </div>
+            </div>
+
+        </div>
+
+        <form class="contact-form" method="POST">
+            {% csrf_token %}
+
+            <label>
+                Name
+                <input type="text" name="name" placeholder="Your name">
+            </label>
+
+            <label>
+                Email
+                <input type="email" name="email" placeholder="you@example.com">
+            </label>
+
+            <label>
+                Message
+                <textarea
+                    name="message"
+                    placeholder="Tell us what you're looking for"
+                ></textarea>
+            </label>
+
+            <button type="submit" class="btn btn--primary">
+                Send message
+            </button>
+        </form>
+
+    </div>
+</section>
+{% endblock %}

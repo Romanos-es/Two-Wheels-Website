@@ -1,0 +1,40 @@
+{% extends 'myapp/base.html' %}
+{% block title %}Contact — TwoWheels{% endblock %}
+{% block content %}
+    <section class="page-heading reveal">
+        <div>
+            <span class="eyebrow">Contact</span>
+            <h1>Get in touch with our mobility experts.</h1>
+            <p>Have a question about scooters, e-bikes, pricing, or delivery? We’re here to help.</p>
+        </div>
+    </section>
+
+    <section class="section section--contact reveal">
+        <div class="contact-card">
+            <div class="contact-card__info">
+                <h3>Contact details</h3>
+                <p>Reach us via email or phone and we’ll respond quickly with personalized support.</p>
+                <div class="contact-meta">
+                    <div><strong>Email</strong><span>sales@twowheels.com</span></div>
+                    <div><strong>Phone</strong><span>+1 (555) 123-4567</span></div>
+                    <div><strong>Support</strong><span>Mon–Fri, 9am–6pm</span></div>
+                </div>
+            </div>
+            <form class="contact-form">
+                <label>
+                    Name
+                    <input type="text" placeholder="Your name">
+                </label>
+                <label>
+                    Email
+                    <input type="email" placeholder="you@example.com">
+                </label>
+                <label>
+                    Message
+                    <textarea placeholder="Ask us about products, orders, or service."></textarea>
+                </label>
+                <button type="submit" class="btn btn--primary">Send message</button>
+            </form>
+        </div>
+    </section>
+{% endblock %}
